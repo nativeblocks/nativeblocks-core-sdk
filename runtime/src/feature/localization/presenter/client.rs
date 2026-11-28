@@ -1,10 +1,8 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use crate::feature::localization::domain::model::NativeLocalizationModel;
 use crate::feature::localization::domain::repository::LocalizationRepository;
 use crate::feature::localization::presenter::state_manager::LocalizationStateManager;
-use crate::library::result::NBError;
 
 #[derive(uniffi::Object)]
 pub struct LocalizationClient {
@@ -23,27 +21,14 @@ impl LocalizationClient {
         return LocalizationStateManager::new(self.repository.clone());
     }
 
-    pub async fn sync_localization(&self, language_code: String) -> Result<(), NBError> {
-        return self
-            .repository
-            .sync(&language_code)
-            .await
-            .map_err(NBError::from);
-    }
-
-    pub async fn get_localization(
-        &self,
-        language_code: String,
-    ) -> Result<NativeLocalizationModel, NBError> {
-        return self
-            .repository
-            .load(&language_code)
-            .await
-            .map_err(NBError::from);
-    }
-
-    pub fn set_language_code(&self, language_code: String) {
-        self.repository.set_language_code(&language_code);
+    pub async fn set_language(&self, language_code: String, fallback: String) {
+        let resolved = self.repository.resolve(&language_code, &fallback).await;
+        self.repository.set_language_code(&resolved);
+        let _ = self.repository.load(&resolved).await;
+        let repository = self.repository.clone();
+        tokio::spawn(async move {
+            let _ = repository.sync(&resolved).await;
+        });
     }
 
     pub fn translate(&self, key: String, values: HashMap<String, String>) -> Option<String> {

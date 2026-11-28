@@ -890,13 +890,9 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_nativeblocks_runtime_checksum_method_framestateobserver_on_frame_change(
     ): Int
-    external fun uniffi_nativeblocks_runtime_checksum_method_localizationclient_get_localization(
-    ): Int
-    external fun uniffi_nativeblocks_runtime_checksum_method_localizationclient_set_language_code(
+    external fun uniffi_nativeblocks_runtime_checksum_method_localizationclient_set_language(
     ): Int
     external fun uniffi_nativeblocks_runtime_checksum_method_localizationclient_state_manager(
-    ): Int
-    external fun uniffi_nativeblocks_runtime_checksum_method_localizationclient_sync_localization(
     ): Int
     external fun uniffi_nativeblocks_runtime_checksum_method_localizationclient_translate(
     ): Int
@@ -1042,13 +1038,9 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_nativeblocks_runtime_fn_free_localizationclient(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_nativeblocks_runtime_fn_method_localizationclient_get_localization(`ptr`: Long,`languageCode`: RustBuffer.ByValue,
+    external fun uniffi_nativeblocks_runtime_fn_method_localizationclient_set_language(`ptr`: Long,`languageCode`: RustBuffer.ByValue,`fallback`: RustBuffer.ByValue,
     ): Long
-    external fun uniffi_nativeblocks_runtime_fn_method_localizationclient_set_language_code(`ptr`: Long,`languageCode`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): Unit
     external fun uniffi_nativeblocks_runtime_fn_method_localizationclient_state_manager(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): Long
-    external fun uniffi_nativeblocks_runtime_fn_method_localizationclient_sync_localization(`ptr`: Long,`languageCode`: RustBuffer.ByValue,
     ): Long
     external fun uniffi_nativeblocks_runtime_fn_method_localizationclient_translate(`ptr`: Long,`key`: RustBuffer.ByValue,`values`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
@@ -1324,16 +1316,10 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_nativeblocks_runtime_checksum_method_framestateobserver_on_frame_change() and 0xFFFF) != 11998) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_nativeblocks_runtime_checksum_method_localizationclient_get_localization() and 0xFFFF) != 30376) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
-    if ((lib.uniffi_nativeblocks_runtime_checksum_method_localizationclient_set_language_code() and 0xFFFF) != 55816) {
+    if ((lib.uniffi_nativeblocks_runtime_checksum_method_localizationclient_set_language() and 0xFFFF) != 48728) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_nativeblocks_runtime_checksum_method_localizationclient_state_manager() and 0xFFFF) != 64906) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
-    if ((lib.uniffi_nativeblocks_runtime_checksum_method_localizationclient_sync_localization() and 0xFFFF) != 48554) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_nativeblocks_runtime_checksum_method_localizationclient_translate() and 0xFFFF) != 35214) {
@@ -4300,13 +4286,9 @@ internal object FfiConverterTypeHttpClient: FfiConverter<HttpClient, Long> {
 
 internal interface LocalizationClientInterface {
     
-    suspend fun `getLocalization`(`languageCode`: kotlin.String): NativeLocalizationModel
-    
-    fun `setLanguageCode`(`languageCode`: kotlin.String)
+    suspend fun `setLanguage`(`languageCode`: kotlin.String, `fallback`: kotlin.String)
     
     fun `stateManager`(): LocalizationStateManager
-    
-    suspend fun `syncLocalization`(`languageCode`: kotlin.String)
     
     fun `translate`(`key`: kotlin.String, `values`: Map<kotlin.String, kotlin.String>): kotlin.String?
     
@@ -4415,39 +4397,27 @@ internal open class LocalizationClient: Disposable, AutoCloseable, LocalizationC
     }
 
     
-    @Throws(NbException::class)
     @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
-    override suspend fun `getLocalization`(`languageCode`: kotlin.String) : NativeLocalizationModel {
+    override suspend fun `setLanguage`(`languageCode`: kotlin.String, `fallback`: kotlin.String) {
         return uniffiRustCallAsync(
         callWithHandle { uniffiHandle ->
-            UniffiLib.uniffi_nativeblocks_runtime_fn_method_localizationclient_get_localization(
+            UniffiLib.uniffi_nativeblocks_runtime_fn_method_localizationclient_set_language(
                 uniffiHandle,
                 
         FfiConverterString.lower(`languageCode`),
+        FfiConverterString.lower(`fallback`),
             )
         },
-        { future, callback, continuation -> UniffiLib.ffi_nativeblocks_runtime_rust_future_poll_rust_buffer(future, callback, continuation) },
-        { future, continuation -> UniffiLib.ffi_nativeblocks_runtime_rust_future_complete_rust_buffer(future, continuation) },
-        { future -> UniffiLib.ffi_nativeblocks_runtime_rust_future_free_rust_buffer(future) },
+        { future, callback, continuation -> UniffiLib.ffi_nativeblocks_runtime_rust_future_poll_void(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_nativeblocks_runtime_rust_future_complete_void(future, continuation) },
+        { future -> UniffiLib.ffi_nativeblocks_runtime_rust_future_free_void(future) },
         // lift function
-        { FfiConverterTypeNativeLocalizationModel.lift(it) },
+        { },
+        
         // Error FFI converter
-        NbException.ErrorHandler,
+        UniffiNullRustCallStatusErrorHandler,
     )
     }
-
-    override fun `setLanguageCode`(`languageCode`: kotlin.String)
-        = 
-    callWithHandle {
-    uniffiRustCall() { _status ->
-    UniffiLib.uniffi_nativeblocks_runtime_fn_method_localizationclient_set_language_code(
-        it,
-        
-        FfiConverterString.lower(`languageCode`),_status)
-}
-    }
-    
-    
 
     override fun `stateManager`(): LocalizationStateManager {
             return FfiConverterTypeLocalizationStateManager.lift(
@@ -4461,29 +4431,6 @@ internal open class LocalizationClient: Disposable, AutoCloseable, LocalizationC
     )
     }
     
-
-    
-    @Throws(NbException::class)
-    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
-    override suspend fun `syncLocalization`(`languageCode`: kotlin.String) {
-        return uniffiRustCallAsync(
-        callWithHandle { uniffiHandle ->
-            UniffiLib.uniffi_nativeblocks_runtime_fn_method_localizationclient_sync_localization(
-                uniffiHandle,
-                
-        FfiConverterString.lower(`languageCode`),
-            )
-        },
-        { future, callback, continuation -> UniffiLib.ffi_nativeblocks_runtime_rust_future_poll_void(future, callback, continuation) },
-        { future, continuation -> UniffiLib.ffi_nativeblocks_runtime_rust_future_complete_void(future, continuation) },
-        { future -> UniffiLib.ffi_nativeblocks_runtime_rust_future_free_void(future) },
-        // lift function
-        { },
-        
-        // Error FFI converter
-        NbException.ErrorHandler,
-    )
-    }
 
     override fun `translate`(`key`: kotlin.String, `values`: Map<kotlin.String, kotlin.String>): kotlin.String? {
             return FfiConverterOptionalString.lift(
@@ -7438,6 +7385,8 @@ internal object FfiConverterTypeRouteArgumentsModel: FfiConverterRustBuffer<Rout
 
 internal data class ScaffoldModel (
     val `frames`: List<FrameRouteModel>
+    , 
+    val `languages`: List<kotlin.String>
     
 ){
     
@@ -7455,15 +7404,18 @@ internal object FfiConverterTypeScaffoldModel: FfiConverterRustBuffer<ScaffoldMo
     override fun read(buf: ByteBuffer): ScaffoldModel {
         return ScaffoldModel(
             FfiConverterSequenceTypeFrameRouteModel.read(buf),
+            FfiConverterSequenceString.read(buf),
         )
     }
 
     override fun allocationSize(value: ScaffoldModel) = (
-            FfiConverterSequenceTypeFrameRouteModel.allocationSize(value.`frames`)
+            FfiConverterSequenceTypeFrameRouteModel.allocationSize(value.`frames`) +
+            FfiConverterSequenceString.allocationSize(value.`languages`)
     )
 
     override fun write(value: ScaffoldModel, buf: ByteBuffer) {
             FfiConverterSequenceTypeFrameRouteModel.write(value.`frames`, buf)
+            FfiConverterSequenceString.write(value.`languages`, buf)
     }
 }
 

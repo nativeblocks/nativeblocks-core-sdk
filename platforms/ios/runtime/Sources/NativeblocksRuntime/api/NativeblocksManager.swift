@@ -240,11 +240,14 @@ public class NativeblocksManager {
 
     /// Sets the language for the frames and waits until its translations are loaded,
     /// from the cache or the network. A fresh copy keeps syncing in the background.
-    /// - Parameter languageCode: The ISO 639-1 language code in uppercase (e.g., "EN" for English, "FR" for French).
+    /// - Parameters:
+    ///   - languageCode: The ISO 639-1 language code in uppercase (e.g., "EN" for English, "FR" for French).
+    ///   - fallback: The language to use when `languageCode` is not one of the project's languages
+    ///     or can't be loaded (e.g., "EN").
     /// - Returns: The current instance of `NativeblocksManager` for method chaining.
     @discardableResult
-    public func setLanguage(languageCode: String) async -> NativeblocksManager {
-        await injector.localizationUseCase.setLocalization(languageCode: languageCode)
+    public func setLanguage(languageCode: String, fallback: String) async -> NativeblocksManager {
+        await injector.localizationUseCase.setLocalization(languageCode: languageCode, fallback: fallback)
         return self
     }
 

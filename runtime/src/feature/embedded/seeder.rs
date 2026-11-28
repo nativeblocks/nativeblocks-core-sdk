@@ -147,12 +147,19 @@ impl Embedded {
         if manifest.frames.is_empty() {
             return Ok(());
         }
+        let languages = scaffold::to_languages(
+            manifest
+                .localizations
+                .iter()
+                .map(|entry| entry.language_code.as_str()),
+        );
         let scaffold = ScaffoldModel {
             frames: manifest
                 .frames
                 .iter()
                 .map(manifest::to_frame_route)
                 .collect(),
+            languages,
         };
         let result = scaffold::seed_embedded(self.scaffold.as_ref(), &scaffold).await;
         self.applied("scaffold", result)?;

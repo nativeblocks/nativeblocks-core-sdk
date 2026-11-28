@@ -12,6 +12,7 @@ pub use domain::model::{FrameRouteModel, FrameTypeModel, RouteArgumentsModel, Sc
 pub use presenter::ScaffoldClient;
 
 pub(crate) use data::embedded_source::seed as seed_embedded;
+pub(crate) use data::mapper::to_languages;
 
 pub(crate) fn get_or_create_client(container: &Container) -> Arc<ScaffoldClient> {
     return container.component(|| ScaffoldClient::create(build_repository(container)));

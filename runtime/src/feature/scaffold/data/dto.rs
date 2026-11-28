@@ -9,6 +9,12 @@ pub(super) struct ScaffoldDataDto {
 pub(super) struct ScaffoldDto {
     #[serde(default)]
     pub(super) frames: Vec<FrameRouteDto>,
+    pub(super) languages: Option<Vec<Option<LanguageDto>>>,
+}
+
+#[derive(Deserialize)]
+pub(super) struct LanguageDto {
+    pub(super) code: Option<String>,
 }
 
 #[derive(Deserialize)]

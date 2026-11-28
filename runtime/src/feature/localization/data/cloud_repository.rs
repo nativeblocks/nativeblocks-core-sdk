@@ -287,6 +287,18 @@ impl LocalizationRepository for CloudLocalizationRepository {
         return self.from_network(&language_code).await.map(|_| ());
     }
 
+    async fn resolve(&self, language_code: &str, fallback: &str) -> String {
+        let fallback = fallback.trim();
+        if fallback.is_empty() || key::normalize(language_code) == key::normalize(fallback) {
+            return language_code.to_string();
+        }
+        if self.load(language_code).await.is_ok() {
+            return language_code.to_string();
+        }
+        logging::log_language_fallback(&self.logger, &self.sdk_config, language_code, fallback);
+        return fallback.to_string();
+    }
+
     fn set_language_code(&self, language_code: &str) {
         let changed = {
             let current = self.language_code.borrow();

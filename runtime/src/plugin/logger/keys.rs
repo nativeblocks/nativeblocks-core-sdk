@@ -32,6 +32,7 @@ pub mod state {
     pub const LOCALIZATION_SYNC_SUCCEED: &str = "LOCALIZATION_SYNC_SUCCEED";
     pub const LOCALIZATION_BINARY_FALLBACK: &str = "LOCALIZATION_BINARY_FALLBACK";
     pub const LOCALIZATION_SET: &str = "LOCALIZATION_SET";
+    pub const LOCALIZATION_FALLBACK: &str = "LOCALIZATION_FALLBACK";
     pub const FALLBACK_TRIGGER: &str = "FALLBACK_TRIGGER";
     pub const FALLBACK_BLOCK: &str = "FALLBACK_BLOCK";
     pub const FALLBACK_MODIFIER: &str = "FALLBACK_MODIFIER";
@@ -62,6 +63,7 @@ pub mod parameter {
     pub const ERROR_TYPE: &str = "error_type";
     pub const ERROR_TAG: &str = "error_tag";
     pub const LANGUAGE_CODE: &str = "language_code";
+    pub const FALLBACK_LANGUAGE_CODE: &str = "fallback_language_code";
     pub const KEY_TYPE: &str = "key_type";
     pub const TRIGGER_NAME: &str = "trigger_name";
     pub const KEY: &str = "key";

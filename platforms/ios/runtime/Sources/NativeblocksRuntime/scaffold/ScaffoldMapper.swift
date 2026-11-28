@@ -8,7 +8,7 @@ internal typealias RuntimeFFIFrameTypeModel = NativeblocksRuntimeFFI.FrameTypeMo
 
 extension RuntimeFFIScaffoldModel {
     internal func toHost() -> NativeScaffoldModel {
-        return NativeScaffoldModel(frames: frames.map { $0.toHost() })
+        return NativeScaffoldModel(frames: frames.map { $0.toHost() }, languages: languages)
     }
 }
 

@@ -4,6 +4,9 @@ import Foundation
 public struct NativeScaffoldModel {
     /// A collection of frame routes defined within the scaffold.
     public let frames: [NativeFrameRouteModel]
+
+    /// Languages of the project as uppercase ISO codes (e.g., "EN", "FA").
+    public let languages: [String]
 }
 
 /// Represents a frame route model, which defines a specific UI element and its associated metadata.

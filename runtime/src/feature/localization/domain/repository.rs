@@ -11,6 +11,8 @@ pub(crate) trait LocalizationRepository: Send + Sync {
 
     async fn sync(&self, language_code: &str) -> NBResult<()>;
 
+    async fn resolve(&self, language_code: &str, fallback: &str) -> String;
+
     fn set_language_code(&self, language_code: &str);
 
     fn language_code(&self) -> watch::Receiver<Option<String>>;

@@ -15,12 +15,8 @@ internal final class LocalizationUseCase {
         return runtimeClient.localizationClient
     }
 
-    func setLocalization(languageCode: String) async {
-        client.setLanguageCode(languageCode: languageCode)
-        _ = try? await client.getLocalization(languageCode: languageCode)
-        Task.detached { [client] in
-            try? await client.syncLocalization(languageCode: languageCode)
-        }
+    func setLocalization(languageCode: String, fallback: String) async {
+        await client.setLanguage(languageCode: languageCode, fallback: fallback)
     }
 
     func translate(key: String, values: [String: String]) -> String? {

@@ -127,6 +127,35 @@ pub(super) fn log_language_set(
     );
 }
 
+pub(super) fn log_language_fallback(
+    logger: &Mutex<NativeLoggerProvider>,
+    sdk_config: &SdkConfig,
+    language_code: &str,
+    fallback: &str,
+) {
+    let mut params = HashMap::new();
+    params.insert(
+        keys::parameter::STATE.to_string(),
+        keys::state::LOCALIZATION_FALLBACK.to_string(),
+    );
+    params.insert(
+        keys::parameter::LANGUAGE_CODE.to_string(),
+        language_code.to_string(),
+    );
+    params.insert(
+        keys::parameter::FALLBACK_LANGUAGE_CODE.to_string(),
+        fallback.to_string(),
+    );
+    dispatch(
+        logger,
+        sdk_config,
+        LoggerEventLevel::Debug,
+        keys::tag::LOCALIZATION_STATE,
+        "Language is not available, using the fallback",
+        params,
+    );
+}
+
 pub(super) fn log_binary_fallback(
     logger: &Mutex<NativeLoggerProvider>,
     sdk_config: &SdkConfig,

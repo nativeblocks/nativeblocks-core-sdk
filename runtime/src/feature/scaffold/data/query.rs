@@ -10,5 +10,8 @@ pub(super) const SCAFFOLD_QUERY: &str = r#"query scaffold {
                 name
             }
         }
+        languages {
+            code
+        }
     }
 }"#;

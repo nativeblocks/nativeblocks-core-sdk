@@ -255,11 +255,13 @@ class NativeblocksManager internal constructor(
      * Sets the language for the frames and waits until its translations are loaded,
      * from the cache or the network. A fresh copy keeps syncing in the background.
      * @param languageCode The ISO language code to set as the current language (e.g. "EN", "FA")
+     * @param fallback The language to use when [languageCode] is not one of the project's
+     * languages or can't be loaded (e.g. "EN")
      * @return The NativeblocksManager instance for chaining.
      */
-    suspend fun setLanguage(languageCode: String): NativeblocksManager {
+    suspend fun setLanguage(languageCode: String, fallback: String): NativeblocksManager {
         val localizationUseCase: LocalizationUseCase by getKoin().inject(named(this.name))
-        localizationUseCase.setLocalization(languageCode = languageCode)
+        localizationUseCase.setLocalization(languageCode = languageCode, fallback = fallback)
         return this
     }
 

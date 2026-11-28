@@ -10,7 +10,7 @@ import io.nativeblocks.runtime.ffi.RouteArgumentsModel as RuntimeFFIRouteArgumen
 import io.nativeblocks.runtime.ffi.ScaffoldModel as RuntimeFFIScaffoldModel
 
 internal fun RuntimeFFIScaffoldModel.toHost(): NativeScaffoldModel =
-    NativeScaffoldModel(frames = frames.map { it.toHost() })
+    NativeScaffoldModel(frames = frames.map { it.toHost() }, languages = languages)
 
 private fun RuntimeFFIFrameRouteModel.toHost(): NativeFrameRouteModel =
     NativeFrameRouteModel(

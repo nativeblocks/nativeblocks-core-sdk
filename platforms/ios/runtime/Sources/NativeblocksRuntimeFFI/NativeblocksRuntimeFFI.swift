@@ -1993,13 +1993,9 @@ package func FfiConverterTypeHttpClient_lower(_ value: HttpClient) -> UInt64 {
 
 package protocol LocalizationClientProtocol: AnyObject, Sendable {
     
-    func getLocalization(languageCode: String) async throws  -> NativeLocalizationModel
-    
-    func setLanguageCode(languageCode: String) 
+    func setLanguage(languageCode: String, fallback: String) async 
     
     func stateManager()  -> LocalizationStateManager
-    
-    func syncLocalization(languageCode: String) async throws 
     
     func translate(key: String, values: [String: String])  -> String?
     
@@ -2057,29 +2053,21 @@ package class LocalizationClient: LocalizationClientProtocol, @unchecked Sendabl
     
 
     
-package func getLocalization(languageCode: String)async throws  -> NativeLocalizationModel  {
+package func setLanguage(languageCode: String, fallback: String)async   {
     return
-        try  await uniffiRustCallAsync(
+        try!  await uniffiRustCallAsync(
             rustFutureFunc: {
-                uniffi_nativeblocks_runtime_fn_method_localizationclient_get_localization(
-                        self.uniffiCloneHandle(),FfiConverterString.lower(languageCode)
+                uniffi_nativeblocks_runtime_fn_method_localizationclient_set_language(
+                        self.uniffiCloneHandle(),FfiConverterString.lower(languageCode),FfiConverterString.lower(fallback)
                 )
             },
-            pollFunc: ffi_nativeblocks_runtime_rust_future_poll_rust_buffer,
-            completeFunc: ffi_nativeblocks_runtime_rust_future_complete_rust_buffer,
-            freeFunc: ffi_nativeblocks_runtime_rust_future_free_rust_buffer,
-            liftFunc: FfiConverterTypeNativeLocalizationModel_lift,
-            errorHandler: FfiConverterTypeNBError_lift
+            pollFunc: ffi_nativeblocks_runtime_rust_future_poll_void,
+            completeFunc: ffi_nativeblocks_runtime_rust_future_complete_void,
+            freeFunc: ffi_nativeblocks_runtime_rust_future_free_void,
+            liftFunc: { $0 },
+            errorHandler: nil
+            
         )
-}
-    
-package func setLanguageCode(languageCode: String)  {try! rustCall() {
-        uniffiCallStatus in
-    uniffi_nativeblocks_runtime_fn_method_localizationclient_set_language_code(
-            self.uniffiCloneHandle(),
-        FfiConverterString.lower(languageCode),uniffiCallStatus
-    )
-}
 }
     
 package func stateManager() -> LocalizationStateManager  {
@@ -2089,22 +2077,6 @@ package func stateManager() -> LocalizationStateManager  {
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
-}
-    
-package func syncLocalization(languageCode: String)async throws   {
-    return
-        try  await uniffiRustCallAsync(
-            rustFutureFunc: {
-                uniffi_nativeblocks_runtime_fn_method_localizationclient_sync_localization(
-                        self.uniffiCloneHandle(),FfiConverterString.lower(languageCode)
-                )
-            },
-            pollFunc: ffi_nativeblocks_runtime_rust_future_poll_void,
-            completeFunc: ffi_nativeblocks_runtime_rust_future_complete_void,
-            freeFunc: ffi_nativeblocks_runtime_rust_future_free_void,
-            liftFunc: { $0 },
-            errorHandler: FfiConverterTypeNBError_lift
-        )
 }
     
 package func translate(key: String, values: [String: String]) -> String?  {
@@ -4542,11 +4514,13 @@ package func FfiConverterTypeRouteArgumentsModel_lower(_ value: RouteArgumentsMo
 
 package struct ScaffoldModel: Equatable, Hashable {
     package let frames: [FrameRouteModel]
+    package let languages: [String]
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
-    package init(frames: [FrameRouteModel]) {
+    package init(frames: [FrameRouteModel], languages: [String]) {
         self.frames = frames
+        self.languages = languages
     }
 
     
@@ -4565,12 +4539,14 @@ package struct FfiConverterTypeScaffoldModel: FfiConverterRustBuffer {
     package static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ScaffoldModel {
         return
             try ScaffoldModel(
-                frames: FfiConverterSequenceTypeFrameRouteModel.read(from: &buf)
+                frames: FfiConverterSequenceTypeFrameRouteModel.read(from: &buf), 
+                languages: FfiConverterSequenceString.read(from: &buf)
         )
     }
 
     package static func write(_ value: ScaffoldModel, into buf: inout [UInt8]) {
         FfiConverterSequenceTypeFrameRouteModel.write(value.frames, into: &buf)
+        FfiConverterSequenceString.write(value.languages, into: &buf)
     }
 }
 
@@ -6413,16 +6389,10 @@ private let initializationResult: InitializationResult = {
     if (uniffi_nativeblocks_runtime_checksum_method_framestateobserver_on_frame_change() != 11998) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_nativeblocks_runtime_checksum_method_localizationclient_get_localization() != 30376) {
-        return InitializationResult.apiChecksumMismatch
-    }
-    if (uniffi_nativeblocks_runtime_checksum_method_localizationclient_set_language_code() != 55816) {
+    if (uniffi_nativeblocks_runtime_checksum_method_localizationclient_set_language() != 48728) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_nativeblocks_runtime_checksum_method_localizationclient_state_manager() != 64906) {
-        return InitializationResult.apiChecksumMismatch
-    }
-    if (uniffi_nativeblocks_runtime_checksum_method_localizationclient_sync_localization() != 48554) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_nativeblocks_runtime_checksum_method_localizationclient_translate() != 35214) {

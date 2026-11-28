@@ -7,7 +7,12 @@ data class NativeScaffoldModel(
     /**
      * List of frame routes included in the scaffold.
      */
-    val frames: List<NativeFrameRouteModel>
+    val frames: List<NativeFrameRouteModel>,
+
+    /**
+     * Languages of the project as uppercase ISO codes (e.g. "EN", "FA").
+     */
+    val languages: List<String> = emptyList(),
 )
 
 /**
