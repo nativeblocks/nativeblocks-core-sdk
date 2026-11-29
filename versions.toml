@@ -7,6 +7,6 @@
 # Tags: android/v<android>  ios/v<ios>  core/v<core>
 
 [versions]
-android = "0.6.1"
-ios = "0.6.1"
-core = "0.6.1"
+android = "0.6.2"
+ios = "0.6.2"
+core = "0.6.2"
