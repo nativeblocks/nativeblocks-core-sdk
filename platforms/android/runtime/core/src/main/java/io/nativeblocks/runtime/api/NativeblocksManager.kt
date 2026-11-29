@@ -254,9 +254,10 @@ class NativeblocksManager internal constructor(
     /**
      * Sets the language for the frames and waits until its translations are loaded,
      * from the cache or the network. A fresh copy keeps syncing in the background.
-     * @param languageCode The ISO language code to set as the current language (e.g. "EN", "FA")
+     * @param languageCode The BCP-47 code of one of the project's languages, exactly as listed in
+     * [NativeScaffoldModel.languages] (e.g. "en-US", "fa")
      * @param fallback The language to use when [languageCode] is not one of the project's
-     * languages or can't be loaded (e.g. "EN")
+     * languages or can't be loaded (e.g. "en-US")
      * @return The NativeblocksManager instance for chaining.
      */
     suspend fun setLanguage(languageCode: String, fallback: String): NativeblocksManager {

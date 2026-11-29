@@ -28,9 +28,8 @@ pub(super) fn to_model(dto: &ScaffoldDataDto) -> ScaffoldModel {
 pub(crate) fn to_languages<'a>(codes: impl Iterator<Item = &'a str>) -> Vec<String> {
     let mut languages: Vec<String> = Vec::new();
     for code in codes.map(str::trim).filter(|code| !code.is_empty()) {
-        let code = code.to_ascii_uppercase();
-        if !languages.contains(&code) {
-            languages.push(code);
+        if !languages.iter().any(|language| language == code) {
+            languages.push(code.to_string());
         }
     }
     return languages;

@@ -241,9 +241,10 @@ public class NativeblocksManager {
     /// Sets the language for the frames and waits until its translations are loaded,
     /// from the cache or the network. A fresh copy keeps syncing in the background.
     /// - Parameters:
-    ///   - languageCode: The ISO 639-1 language code in uppercase (e.g., "EN" for English, "FR" for French).
+    ///   - languageCode: The BCP-47 code of one of the project's languages, exactly as listed in
+    ///     `NativeScaffoldModel.languages` (e.g., "en-US", "fa").
     ///   - fallback: The language to use when `languageCode` is not one of the project's languages
-    ///     or can't be loaded (e.g., "EN").
+    ///     or can't be loaded (e.g., "en-US").
     /// - Returns: The current instance of `NativeblocksManager` for method chaining.
     @discardableResult
     public func setLanguage(languageCode: String, fallback: String) async -> NativeblocksManager {

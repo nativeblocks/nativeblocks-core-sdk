@@ -5,7 +5,7 @@ public struct NativeScaffoldModel {
     /// A collection of frame routes defined within the scaffold.
     public let frames: [NativeFrameRouteModel]
 
-    /// Languages of the project as uppercase ISO codes (e.g., "EN", "FA").
+    /// Languages of the project as BCP-47 codes (e.g., "en-US", "fa").
     public let languages: [String]
 }
 

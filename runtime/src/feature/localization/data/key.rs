@@ -11,8 +11,24 @@ pub(super) const BINARY_FORMAT: BinaryFormat = BinaryFormat {
     version: 1,
 };
 
+// Android's Locale.language returns the old ISO 639 codes on API 34 and below, and on newer devices
+// for apps targeting SDK 34 or lower ("iw" for Hebrew).
+const DEPRECATED_LANGUAGES: [(&str, &str); 3] = [("iw", "he"), ("in", "id"), ("ji", "yi")];
+
+// The server matches the code exactly ("en-US"), so only the deprecated language subtag is replaced.
 pub(super) fn normalize(language_code: &str) -> String {
-    return language_code.to_ascii_uppercase();
+    let (language, region) = match language_code.split_once('-') {
+        Some((language, region)) => (language, Some(region)),
+        None => (language_code, None),
+    };
+    let language = DEPRECATED_LANGUAGES
+        .iter()
+        .find(|(old, _)| *old == language)
+        .map_or(language, |(_, current)| current);
+    return match region {
+        Some(region) => format!("{language}-{region}"),
+        None => language.to_string(),
+    };
 }
 
 pub(super) fn dev_key(language_code: &str) -> String {
